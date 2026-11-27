@@ -250,6 +250,7 @@
     <a href="#layers">六层架构</a>
     <a href="#gate">工具闸门</a>
     <a href="#memory">记忆模块</a>
+    <a href="#compress">上下文压缩</a>
     <a href="#kb">资产库</a>
     <a href="#learning">自学习与自我迭代</a>
     <a href="#drift">多 agent 防跑偏</a>
@@ -597,6 +598,139 @@ memory_proposals(id, target_doc, operations,
 thread_summaries(thread_id, upto_seq, summary, generation)
 open_work(id, bot_id, thread_id, text, status)
 memory_embeddings(entry_hash, doc_id, embedding)  -- 可选</pre>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 上下文压缩 ================= -->
+<section id="compress">
+  <h2>上下文压缩</h2>
+  <p class="sub">按信息的“寿命”分层，越短命的越早压缩；尽量不动前缀，因为每次改动前缀都会让 prompt cache 失效一次，所以压缩“少做、做透”。阈值都是建议的起始值。</p>
+  <div class="card">
+    <div class="flow-wrap">
+<svg class="flow" viewBox="0 0 760 850" role="img" aria-label="上下文压缩：按寿命分层，只压易变部分">
+<defs><marker id="cmp-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker><marker id="cmp-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--l1)"/></marker></defs>
+<text x="24" y="24" font-size="15" font-weight="600" fill="var(--ink)">上下文压缩：按寿命分层，只压易变部分</text>
+<path d="M416 244H346" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#cmp-a)"/>
+<path d="M416 326H380" fill="none" stroke="var(--muted)" stroke-width="1.3"/>
+<path d="M416 390H380" fill="none" stroke="var(--muted)" stroke-width="1.3"/>
+<path d="M416 454H380V326" fill="none" stroke="var(--muted)" stroke-width="1.3"/>
+<path d="M380 348H346" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#cmp-a)"/>
+<path d="M172 584H198" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#cmp-a)"/>
+<path d="M100 616V666" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#cmp-a)"/>
+<path d="M360 584H382" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#cmp-a)"/>
+<path d="M544 584H566" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#cmp-a)"/>
+<path d="M652 620V650" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#cmp-a)"/>
+<path d="M580 684H546" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#cmp-a)"/>
+<path d="M652 716V736" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#cmp-a)"/>
+<rect x="24" y="66" width="320" height="44" rx="8" fill="color-mix(in srgb, var(--l4) 10%, var(--card))" stroke="var(--l4)" stroke-width="1.3"/>
+<text x="184.0" y="92.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">系统指令 · 工具定义</text>
+<rect x="24" y="118" width="320" height="44" rx="8" fill="color-mix(in srgb, var(--l4) 10%, var(--card))" stroke="var(--l4)" stroke-width="1.3"/>
+<text x="184.0" y="144.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">bot 指令 · 空间规则</text>
+<rect x="24" y="170" width="320" height="44" rx="8" fill="color-mix(in srgb, var(--l4) 10%, var(--card))" stroke="var(--l4)" stroke-width="1.3"/>
+<text x="184.0" y="196.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">记忆 · 知识地图</text>
+<rect x="24" y="222" width="320" height="44" rx="8" fill="color-mix(in srgb, var(--l5) 10%, var(--card))" stroke="var(--l5)" stroke-width="1.3"/>
+<text x="184.0" y="248.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">历史：摘要 + 最近 K 条原文</text>
+<rect x="24" y="274" width="320" height="44" rx="8" fill="color-mix(in srgb, var(--l4) 10%, var(--card))" stroke="var(--l4)" stroke-width="1.3"/>
+<text x="184.0" y="300.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">本轮状态：契约 · 待办 · 时间</text>
+<rect x="24" y="326" width="320" height="44" rx="8" fill="color-mix(in srgb, var(--l5) 10%, var(--card))" stroke="var(--l5)" stroke-width="1.3"/>
+<text x="184.0" y="352.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">本次 run 的工具调用与结果</text>
+<rect x="416" y="214" width="320" height="56" rx="8" fill="var(--card)" stroke="var(--muted)" stroke-width="1.3"/>
+<text x="576.0" y="238.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">④ 跨 run 历史压缩</text>
+<text x="576.0" y="254.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">每 50 条后台摘要 · 带游标 · 原文可检索</text>
+<rect x="416" y="300" width="320" height="52" rx="8" fill="var(--card)" stroke="var(--muted)" stroke-width="1.3"/>
+<text x="576.0" y="322.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">① 写入时裁剪</text>
+<text x="576.0" y="338.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">单个结果 ≤ 8–16 KB，超出写进文件</text>
+<rect x="416" y="364" width="320" height="52" rx="8" fill="var(--card)" stroke="var(--muted)" stroke-width="1.3"/>
+<text x="576.0" y="386.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">② 过期清理</text>
+<text x="576.0" y="402.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">旧快照换成一行说明 · 图片只留 2 张</text>
+<rect x="416" y="428" width="320" height="52" rx="8" fill="color-mix(in srgb, var(--l1) 10%, var(--card))" stroke="var(--l1)" stroke-width="2"/>
+<text x="576.0" y="450.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">③ 运行中压缩</text>
+<text x="576.0" y="466.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">达到 80% 窗口时在步骤边界压到 40–50%</text>
+<polygon points="100,552 172,584 100,616 28,584" fill="var(--card)" stroke="var(--muted)" stroke-width="1.3"/>
+<text x="100" y="588" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">≥ 80% 窗口？</text>
+<rect x="200" y="548" width="160" height="72" rx="8" fill="color-mix(in srgb, var(--l4) 10%, var(--card))" stroke="var(--l4)" stroke-width="1.3"/>
+<text x="280.0" y="572.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">钉住不动</text>
+<text x="280.0" y="588.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">契约 · 最新消息</text>
+<text x="280.0" y="604.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">待办 · 未答审批</text>
+<rect x="384" y="548" width="160" height="72" rx="8" fill="color-mix(in srgb, var(--l1) 10%, var(--card))" stroke="var(--l1)" stroke-width="2"/>
+<text x="464.0" y="572.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">写进展摘要</text>
+<text x="464.0" y="588.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">便宜模型</text>
+<text x="464.0" y="604.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">固定 6 项结构</text>
+<rect x="568" y="548" width="168" height="72" rx="8" fill="var(--card)" stroke="var(--muted)" stroke-width="1.3"/>
+<text x="652.0" y="580.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">保留最近 3 轮</text>
+<text x="652.0" y="596.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">更早步骤换成摘要</text>
+<rect x="40" y="668" width="120" height="32" rx="16.0" fill="var(--card)" stroke="var(--muted)" stroke-width="1.3"/>
+<text x="100.0" y="688.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">不压缩，继续</text>
+<polygon points="652,652 724,684 652,716 580,684" fill="var(--card)" stroke="var(--muted)" stroke-width="1.3"/>
+<text x="652" y="688" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">压到 50% 内？</text>
+<rect x="384" y="668" width="160" height="32" rx="16.0" fill="color-mix(in srgb, var(--l4) 10%, var(--card))" stroke="var(--l4)" stroke-width="1.3"/>
+<text x="464.0" y="688.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">继续下一步</text>
+<rect x="568" y="738" width="168" height="56" rx="8" fill="color-mix(in srgb, var(--l3) 10%, var(--card))" stroke="var(--l3)" stroke-width="1.3"/>
+<text x="652.0" y="762.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">大结果移到文件</text>
+<text x="652.0" y="778.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">仍超限就报错说明</text>
+<text x="24" y="56" text-anchor="start" font-size="11.5" font-weight="600" fill="var(--muted)">上下文布局（从稳定到易变）</text>
+<text x="416" y="204" text-anchor="start" font-size="11.5" font-weight="600" fill="var(--muted)">四层机制（由快到慢）</text>
+<text x="24" y="528" text-anchor="start" font-size="11.5" font-weight="600" fill="var(--muted)">③ 运行中压缩的步骤（只在步骤边界执行）</text>
+<text x="176" y="576" text-anchor="start" font-size="11.5" font-weight="600" fill="var(--muted)">是</text>
+<text x="108" y="646" text-anchor="start" font-size="11.5" font-weight="600" fill="var(--muted)">否</text>
+<text x="566" y="676" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--muted)">是</text>
+<text x="660" y="730" text-anchor="start" font-size="11.5" font-weight="600" fill="var(--muted)">否</text>
+<g><rect x="24" y="816" width="34" height="18" rx="9" fill="var(--card)" stroke="var(--muted)"/><text x="64" y="830" font-size="11.5" fill="var(--muted)">开始 / 结束</text><rect x="150" y="816" width="34" height="18" rx="3" fill="var(--card)" stroke="var(--muted)"/><text x="190" y="830" font-size="11.5" fill="var(--muted)">处理</text><polygon points="246,815 262,825 246,835 230,825" fill="var(--card)" stroke="var(--muted)"/><text x="270" y="830" font-size="11.5" fill="var(--muted)">判断</text><text x="330" y="830" font-size="11.5" fill="var(--muted)">绿 = 永不压缩，黄 = 会被压缩，蓝 = 主要机制，红 = 兜底</text></g>
+</svg>
+
+    </div>
+  </div>
+
+  <div class="mem-grid" style="margin-top:14px">
+    <div class="card">
+      <h4 class="mh">四层机制</h4>
+      <table class="walk">
+        <thead><tr><th>机制</th><th>时机</th><th>做法</th></tr></thead>
+        <tbody>
+          <tr><td>① 写入时裁剪</td><td>每个工具结果</td><td>单个结果上限 8–16 KB，超出部分完整写进工作区文件，上下文只留首尾和文件路径；JSON 保留 id、游标等控制字段</td></tr>
+          <tr><td>② 过期清理</td><td>重建上下文时</td><td>旧网页快照、截图换成一行说明，图片只留最近 2 张，用户发的图不删；过期内容攒够才重建，保护缓存</td></tr>
+          <tr><td>③ 运行中压缩</td><td>达到 80% 窗口</td><td>只在步骤边界执行；最近 3 轮原文保留，更早步骤写成结构化进展摘要，压到 40–50%</td></tr>
+          <tr><td>④ 跨 run 历史压缩</td><td>后台异步</td><td>每 50 条消息摘要一批，带游标和代数；run 开始时载入“摘要 + 最近 K 条原文”；run 结束接近阈值就顺手先压</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h4 class="mh">进展摘要的固定结构</h4>
+      <ul class="forget">
+        <li><b>目标与验收标准</b>：直接引用任务契约。</li>
+        <li><b>已做的决定</b>：每条附理由。</li>
+        <li><b>查到的事实</b>：每条附来源。</li>
+        <li><b>动过的文件或对象</b>。</li>
+        <li><b>失败的尝试与原因</b>：防止重蹈覆辙。</li>
+        <li><b>剩余计划</b>。</li>
+      </ul>
+      <p class="note">摘要模型失败时改用确定性摘录（工具名、参数、结果首尾）；压完仍超过 70% 不再反复压，先把最大的结果移到文件，还不行就报错说明。</p>
+    </div>
+  </div>
+
+  <div class="mem-grid" style="margin-top:14px">
+    <div class="card">
+      <h4 class="mh">永不压缩的内容</h4>
+      <ul class="forget">
+        <li>系统指令、bot 指令、记忆、知识地图</li>
+        <li>任务契约：目标、验收标准、边界、预算</li>
+        <li>用户最新一条消息，以及所有未答复的提问和审批</li>
+        <li>待办清单 <code>open_work</code></li>
+        <li>溯源标签：谁说的、是否外部内容</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4 class="mh">安全、观测与数据模型</h4>
+      <ul class="forget">
+        <li><b>摘要是衍生数据</b>：标注“可能有遗漏，以原文为准”；污点状态保留，不因压缩被“洗白”。</li>
+        <li><b>可观测</b>：每次压缩记录前后 token 数、原因、摘要版本，界面显示“已压缩”分隔线。</li>
+        <li><b>可评测</b>：离线评测加“压缩后问答”用例，检查契约、决定、失败原因有没有丢。</li>
+      </ul>
+<pre class="schema">thread_summaries(thread_id, upto_seq, generation, summary)
+run_compactions(run_id, step, reason,
+                before_tokens, after_tokens, summary)
+tool_outputs(run_id, call_id, path, bytes)</pre>
     </div>
   </div>
 </section>
@@ -1129,11 +1263,12 @@ const D = {
     "重启规则：没有外发动作的 run 从 checkpoint 继续；已经有外发动作的标为中断并通知用户；在等人或等子任务的继续挂起。",
     "恢复扫描每 30 秒一次，只做兜底。"],
     ref: "参考：Rakazo 的 lease + fence；OpenMausBot 的 runtime contract" },
-  context: { c: C.l2, tag: "编排", title: "上下文装配", points: [
+  context: { c: C.l2, tag: "编排", title: "上下文装配", link: "#compress", points: [
     "顺序：系统指令与工具定义 → bot 人设与空间规则 → 私有与共享记忆 → 压缩历史与最近消息 → 本轮状态。",
     "每次都变的内容（时间、id、用户数据）不放进系统指令，保证 prompt cache 命中。",
     "同一会话里工具列表保持不变，不可用的工具在调用时拒绝并说明原因。",
-    "关键词召回的内容放进用户消息，不放系统指令。"],
+    "关键词召回的内容放进用户消息，不放系统指令。",
+    "压缩分四层：写入时裁剪、过期清理、80% 时运行中压缩、后台跨 run 历史摘要；契约、最新消息、待办永不压缩。"],
     ref: "参考：Rakazo runtime-context；OpenMausBot 的工具列表稳定策略" },
   memory: { c: C.l5, tag: "记忆", title: "记忆服务 · 技能库", link: "#memory", points: [
     "四个作用域：bot 私有、成员私有、空间共享、组织共享。读取取受众交集，写入只落到自己那一层。",
@@ -1256,7 +1391,7 @@ function show(id) {
   panel.innerHTML =
     `<div class="ph"><span class="tag">${d.tag}</span><h3>${esc(d.title)}</h3>` +
     `<div class="ref">${esc(d.ref)}</div>` +
-    (d.link ? `<p><a href="${d.link}">查看${({"#learning": "自学习", "#drift": "防跑偏", "#memory": "记忆模块", "#kb": "资产库"})[d.link] || ""}详细设计 ↓</a></p>` : "") + `</div>` +
+    (d.link ? `<p><a href="${d.link}">查看${({"#learning": "自学习", "#drift": "防跑偏", "#memory": "记忆模块", "#kb": "资产库", "#compress": "上下文压缩"})[d.link] || ""}详细设计 ↓</a></p>` : "") + `</div>` +
     `<ul>${d.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>`;
 }
 document.querySelectorAll(".hx .nd").forEach((g) => g.addEventListener("click", () => show(g.dataset.id)));
