@@ -63,6 +63,11 @@
   .hx .watchpath { fill: none; stroke: var(--l3); stroke-width: 1.8; stroke-dasharray: 5 3; }
   .hx .ah-watch { fill: var(--l3); }
   .hx .elabel.watch { fill: color-mix(in srgb, var(--l3) 85%, var(--ink)); font-weight: 600; }
+  .hx .k-kb rect { fill: color-mix(in srgb, var(--l1) 9%, var(--card)); stroke: var(--l1); stroke-width: 1.8; }
+  .hx .k-kbsrc rect { fill: var(--card); stroke: var(--l1); stroke-dasharray: 4 3; }
+  .hx .kbpath { fill: none; stroke: var(--l1); stroke-width: 1.6; }
+  .hx .ah-kb { fill: var(--l1); }
+  .hx .elabel.kbl { fill: color-mix(in srgb, var(--l1) 85%, var(--ink)); font-weight: 600; }
   .hx .k-mem rect { fill: color-mix(in srgb, var(--l5) 12%, var(--card)); stroke: var(--l5); }
   .panel a { color: var(--l1); }
   .hx .loopbox { fill: color-mix(in srgb, var(--accent) 5%, transparent); stroke: var(--accent); stroke-width: 2; }
@@ -245,6 +250,7 @@
     <a href="#layers">六层架构</a>
     <a href="#gate">工具闸门</a>
     <a href="#memory">记忆模块</a>
+    <a href="#kb">资产库</a>
     <a href="#learning">自学习与自我迭代</a>
     <a href="#drift">多 agent 防跑偏</a>
     <a href="#road">路线图</a>
@@ -263,6 +269,7 @@
         <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker>
         <marker id="al" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah-learn"/></marker>
         <marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah-watch"/></marker>
+          <marker id="akb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah-kb"/></marker>
           <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah-hot"/></marker>
       </defs>
 
@@ -330,6 +337,17 @@
         <text class="n" x="114" y="1264">结束</text><text class="d" x="114" y="1290">onStop 钩子可要求继续；</text><text class="d" x="114" y="1312">否则发回复、释放资源、启动下一个 run</text></g>
 
       <!-- right column -->
+      <g class="nd k-kbsrc" data-id="kbsrc"><rect x="620" y="170" width="260" height="36" rx="18"/>
+        <text class="n" x="750" y="194" text-anchor="middle" style="font-size:14px">企业数据源 · 增量同步</text></g>
+      <g class="nd k-kb" data-id="kb"><rect x="620" y="240" width="260" height="140" rx="10"/>
+        <text class="n" x="644" y="272">资产库 · 知识库</text>
+        <text class="d" x="644" y="298">知识地图常驻上下文</text>
+        <text class="d" x="644" y="318">本轮消息自动预取</text>
+        <text class="d" x="644" y="338">kb_search / kb_read 按需</text>
+        <text class="d" x="644" y="358">权限随源 · 带引用</text></g>
+      <path class="kbpath" d="M750 206V238" marker-end="url(#akb)"/>
+      <path class="kbpath" d="M620 310H540V452H512" marker-end="url(#akb)"/>
+      <text class="elabel kbl" x="536" y="414" text-anchor="end">知识地图 · 预取</text>
       <g class="nd k-mem" data-id="memory"><rect x="620" y="400" width="260" height="162" rx="10"/>
         <text class="n" x="644" y="434">记忆服务 · 技能库</text>
         <text class="d" x="644" y="460">bot 私有 · 成员私有</text>
@@ -380,7 +398,7 @@
       <text class="elabel" x="40" y="1902">蓝色箭头是 loop 的循环；橙色箭头是学习闭环；虚线表示只产出事件或写入记忆。</text>
     </svg>
     <div class="legend">
-      <span style="--c: var(--l1)">接入</span>
+      <span style="--c: var(--l1)">接入 / 资产库</span>
       <span style="--c: var(--l2)">编排</span>
       <span style="--c: var(--l4)">Loop</span>
       <span style="--c: var(--l3)">安全 / 监督</span>
@@ -449,6 +467,7 @@
     <div class="band-label"><b>存储层</b><span>重启后可恢复</span></div>
     <div class="nodes">
       <div class="node"><b>PostgreSQL</b><small>run、消息、记忆、effects</small></div>
+      <div class="node"><b><a href="#kb" style="color:inherit">资产库 · 知识库 ↗</a></b><small>文档索引 · 资产文件 · 增量同步</small></div>
       <div class="node"><b>工作区卷</b><small>文件产出，每日备份</small></div>
       <div class="node"><b>审计与用量</b><small>工具调用、token、花费</small></div>
     </div>
@@ -578,6 +597,128 @@ memory_proposals(id, target_doc, operations,
 thread_summaries(thread_id, upto_seq, summary, generation)
 open_work(id, bot_id, thread_id, text, status)
 memory_embeddings(entry_hash, doc_id, embedding)  -- 可选</pre>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 资产库 ================= -->
+<section id="kb">
+  <h2>资产库与知识库</h2>
+  <p class="sub">企业知识不塞进系统指令。后台持续把文档同步进索引；每轮按“常驻地图 → 自动预取 → 工具检索”三层由浅到深加载，只取需要的那部分，并且按权限过滤、带引用。</p>
+  <div class="card">
+    <div class="flow-wrap">
+<svg class="flow" viewBox="0 0 760 600" role="img" aria-label="资产库：后台持续入库，每轮分三层按需加载">
+<defs><marker id="kbf-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker><marker id="kbf-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--l1)"/></marker></defs>
+<text x="24" y="24" font-size="15" font-weight="600" fill="var(--ink)">资产库：后台持续入库，每轮分三层按需加载</text>
+<path d="M144 106H168" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#kbf-a)"/>
+<path d="M290 106H314" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#kbf-a)"/>
+<path d="M436 106H460" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#kbf-a)"/>
+<path d="M582 106H606" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#kbf-a)"/>
+<path d="M672 142V176" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#kbf-a)"/>
+<path d="M136 238V280" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#kbf-a)"/>
+<path d="M380 238V280" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#kbf-a)"/>
+<path d="M624 238V280" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#kbf-a)"/>
+<path d="M136 390V430" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#kbf-a)"/>
+<path d="M380 390V430" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#kbf-a)"/>
+<path d="M624 390V430" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#kbf-a)"/>
+<path d="M380 496V518" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#kbf-a)"/>
+<rect x="24" y="70" width="120" height="72" rx="8" fill="var(--card)" stroke="var(--muted)" stroke-width="1.3"/>
+<text x="84.0" y="94.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">企业数据源</text>
+<text x="84.0" y="110.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">飞书 · Confluence</text>
+<text x="84.0" y="126.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">网盘 · Git · 数据库</text>
+<rect x="170" y="70" width="120" height="72" rx="8" fill="var(--card)" stroke="var(--muted)" stroke-width="1.3"/>
+<text x="230.0" y="94.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">增量同步</text>
+<text x="230.0" y="110.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">Webhook / 定时游标</text>
+<text x="230.0" y="126.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">哈希不变就跳过</text>
+<rect x="316" y="70" width="120" height="72" rx="8" fill="var(--card)" stroke="var(--muted)" stroke-width="1.3"/>
+<text x="376.0" y="94.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">解析与切块</text>
+<text x="376.0" y="110.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">按标题结构切分</text>
+<text x="376.0" y="126.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">PDF · 表格 · OCR</text>
+<rect x="462" y="70" width="120" height="72" rx="8" fill="var(--card)" stroke="var(--muted)" stroke-width="1.3"/>
+<text x="522.0" y="94.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">元数据与权限</text>
+<text x="522.0" y="110.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">来源 · 版本 · 负责人</text>
+<text x="522.0" y="126.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">权限 ACL 随源镜像</text>
+<rect x="608" y="70" width="128" height="72" rx="8" fill="color-mix(in srgb, var(--l4) 10%, var(--card))" stroke="var(--l4)" stroke-width="1.3"/>
+<text x="672.0" y="94.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">写入索引</text>
+<text x="672.0" y="110.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">全文 + 向量</text>
+<text x="672.0" y="126.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">pgvector 同库</text>
+<rect x="24" y="178" width="712" height="60" rx="8" fill="color-mix(in srgb, var(--l1) 10%, var(--card))" stroke="var(--l1)" stroke-width="2"/>
+<text x="380.0" y="204.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">资产库 · 知识库</text>
+<text x="380.0" y="220.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">文档与切片索引 · 资产文件（模板、图片、表格）· 版本与权限</text>
+<rect x="24" y="282" width="224" height="108" rx="8" fill="var(--card)" stroke="var(--muted)" stroke-width="1.3"/>
+<text x="136.0" y="316.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">① 常驻：知识地图</text>
+<text x="136.0" y="332.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">每轮注入集合名与一句简介</text>
+<text x="136.0" y="348.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">约 1–2 KB，像技能目录一样</text>
+<text x="136.0" y="364.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">模型据此知道去哪里找</text>
+<rect x="268" y="282" width="224" height="108" rx="8" fill="var(--card)" stroke="var(--muted)" stroke-width="1.3"/>
+<text x="380.0" y="316.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">② 预取：自动检索</text>
+<text x="380.0" y="332.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">用本轮消息检索一次</text>
+<text x="380.0" y="348.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">高于阈值才注入 2–3 段</text>
+<text x="380.0" y="364.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">放进用户消息，不进系统指令</text>
+<rect x="512" y="282" width="224" height="108" rx="8" fill="color-mix(in srgb, var(--l1) 10%, var(--card))" stroke="var(--l1)" stroke-width="2"/>
+<text x="624.0" y="316.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">③ 按需：工具检索</text>
+<text x="624.0" y="332.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">kb_search 混合检索 + 重排</text>
+<text x="624.0" y="348.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">kb_read 读整段原文</text>
+<text x="624.0" y="364.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">asset_get 取文件到工作区</text>
+<rect x="24" y="432" width="712" height="64" rx="8" fill="var(--card)" stroke="var(--muted)" stroke-width="1.3"/>
+<text x="380.0" y="460.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">Agent 上下文 / 工作区</text>
+<text x="380.0" y="476.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">按受众交集过滤权限 · 每段带来源与版本引用 · 知识内容按外部数据处理（污点）</text>
+<rect x="24" y="520" width="712" height="32" rx="16.0" fill="color-mix(in srgb, var(--l5) 10%, var(--card))" stroke="var(--l5)" stroke-width="1.3"/>
+<text x="380.0" y="540.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">反馈：检索落空或引用被纠正，记成学习信号 → 反思任务与离线评测</text>
+<text x="24" y="58" text-anchor="start" font-size="11.5" font-weight="600" fill="var(--muted)">入库：后台持续同步，与对话无关</text>
+<text x="148" y="266" text-anchor="start" font-size="11.5" font-weight="600" fill="var(--muted)">加载：每轮由浅到深，只取需要的</text>
+<g><rect x="24" y="566" width="34" height="18" rx="9" fill="var(--card)" stroke="var(--muted)"/><text x="64" y="580" font-size="11.5" fill="var(--muted)">开始 / 结束</text><rect x="150" y="566" width="34" height="18" rx="3" fill="var(--card)" stroke="var(--muted)"/><text x="190" y="580" font-size="11.5" fill="var(--muted)">处理</text><polygon points="246,565 262,575 246,585 230,575" fill="var(--card)" stroke="var(--muted)"/><text x="270" y="580" font-size="11.5" fill="var(--muted)">判断</text><text x="330" y="580" font-size="11.5" fill="var(--muted)">绿 = 写入索引，蓝 = 核心存储与按需检索，黄 = 反馈</text></g>
+</svg>
+
+
+    </div>
+  </div>
+
+  <div class="mem-grid" style="margin-top:14px">
+    <div class="card">
+      <h4 class="mh">三层加载</h4>
+      <table class="walk">
+        <thead><tr><th>层</th><th>什么时候</th><th>进上下文的内容</th></tr></thead>
+        <tbody>
+          <tr><td>① 知识地图</td><td>每轮常驻</td><td>集合名 + 一句简介 + 负责人 + 更新时间，约 1–2 KB；像技能目录一样只放索引</td></tr>
+          <tr><td>② 自动预取</td><td>每轮开始</td><td>用本轮消息检索一次，相关度高于阈值才注入 2–3 段，放进用户消息</td></tr>
+          <tr><td>③ 工具检索</td><td>模型自己决定</td><td><code>kb_search</code> 混合检索（全文 + 向量）再重排；<code>kb_read</code> 读整段原文；<code>asset_get</code> 把模板、图片、表格取到工作区</td></tr>
+        </tbody>
+      </table>
+      <p class="note">任务契约和定时任务可以绑定指定集合，绑定后检索只在这些集合里进行。</p>
+    </div>
+    <div class="card">
+      <h4 class="mh">入库与更新</h4>
+      <ul class="forget">
+        <li><b>连接器</b>：飞书 / 钉钉文档、Confluence、网盘、Git 仓库、数据库，各自一个同步任务。</li>
+        <li><b>增量</b>：优先 Webhook，否则按游标定时拉取；内容哈希不变就跳过，删除同步到索引。</li>
+        <li><b>切块</b>：按标题层级切分，保留“标题路径”；表格按行组切，图片和扫描件做 OCR。</li>
+        <li><b>版本</b>：每段带来源链接、版本号、负责人、更新时间，引用时一起给出。</li>
+        <li><b>资产</b>：模板、品牌图、标准表格存对象存储，只把元数据进索引，用时再取文件。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="mem-grid" style="margin-top:14px">
+    <div class="card">
+      <h4 class="mh">权限、安全与质量</h4>
+      <ul class="forget">
+        <li><b>权限随源</b>：同步时镜像源系统的 ACL；检索按“受众交集”过滤，和记忆的规则一致。</li>
+        <li><b>按外部数据处理</b>：文档里可能藏着提示注入，检索到的内容会让本轮进入污点状态，写共享记忆或外发要复查。</li>
+        <li><b>必须引用</b>：回答用到知识库时附来源和版本；相关度低时直接说“没找到”，不编造。</li>
+        <li><b>反馈闭环</b>：检索落空、引用被纠正都记成学习信号，进入反思任务和离线评测。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4 class="mh">数据模型与和记忆的分工</h4>
+<pre class="schema">kb_collections(id, space_id, name, description, source,
+               sync_cursor, acl, owner, updated_at)
+kb_documents(id, collection_id, source_id, title, url,
+             version, content_hash, acl, updated_at)
+kb_chunks(id, document_id, heading_path, text,
+          tsv tsvector, embedding vector, tokens)
+assets(id, collection_id, kind, object_path, mime, metadata)</pre>
+      <p class="note">记忆是少量、精选、每轮常驻的事实；知识库是大量、权威、按需检索的原文。记忆里可以只存一句“报销制度见知识库「财务制度」”。</p>
     </div>
   </div>
 </section>
@@ -1002,6 +1143,18 @@ const D = {
     "遗忘：带结束日期的条目到期归档；情况变了改写原行；删除连同历史版本一起删。",
     "技能库：平时只注入技能名称和一句描述，用到时才加载全文；由学习闭环写入新版本。"],
     ref: "参考：Rakazo 的 MemoryDocument 与 remember；OpenMausBot 的 MEMORY.md、memory upkeep、propose_team_memory" },
+  kb: { c: C.l1, tag: "资产库", title: "资产库 · 知识库", link: "#kb", points: [
+    "后台持续入库：连接器增量同步飞书 / Confluence / 网盘 / Git / 数据库，按标题结构切块，附来源、版本、权限，写入全文 + 向量索引（pgvector 同库）。",
+    "① 知识地图：每轮常驻，只放集合名和一句简介，约 1–2 KB。",
+    "② 自动预取：用本轮消息检索一次，高于阈值才注入 2–3 段，放进用户消息。",
+    "③ 工具检索：kb_search 混合检索再重排，kb_read 读整段原文，asset_get 把文件取到工作区。",
+    "权限随源、按受众交集过滤；检索内容按外部数据处理；回答必须带引用，相关度低就说没找到。"],
+    ref: "参考：Claude Code 的技能与工具延迟加载；Rakazo 的 search_history；OpenMausBot 的关键词召回放进用户消息" },
+  kbsrc: { c: C.l1, tag: "资产库", title: "企业数据源 · 增量同步", link: "#kb", points: [
+    "每个数据源一个同步任务：优先 Webhook，否则按游标定时拉取。",
+    "内容哈希不变就跳过；源里删除的文档同步删除索引。",
+    "同步时镜像源系统的权限 ACL，检索时按受众交集过滤。"],
+    ref: "入库与对话无关，在后台持续进行" },
   supervisor: { c: C.l3, tag: "多 agent 防跑偏", title: "监督者 · 子任务树", link: "#drift", points: [
     "每次委派先写任务契约：目标、验收标准、范围与边界、预算、交付格式，作为数据库记录挂在任务树上。",
     "树形上限：深度 3 层、扇出 4 个；预算只能分不能加；不能委派给祖先；权限只能收窄。",
@@ -1103,7 +1256,7 @@ function show(id) {
   panel.innerHTML =
     `<div class="ph"><span class="tag">${d.tag}</span><h3>${esc(d.title)}</h3>` +
     `<div class="ref">${esc(d.ref)}</div>` +
-    (d.link ? `<p><a href="${d.link}">查看${({"#learning": "自学习", "#drift": "防跑偏", "#memory": "记忆模块"})[d.link] || ""}详细设计 ↓</a></p>` : "") + `</div>` +
+    (d.link ? `<p><a href="${d.link}">查看${({"#learning": "自学习", "#drift": "防跑偏", "#memory": "记忆模块", "#kb": "资产库"})[d.link] || ""}详细设计 ↓</a></p>` : "") + `</div>` +
     `<ul>${d.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>`;
 }
 document.querySelectorAll(".hx .nd").forEach((g) => g.addEventListener("click", () => show(g.dataset.id)));
