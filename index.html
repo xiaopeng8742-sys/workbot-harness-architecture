@@ -68,6 +68,7 @@
   .hx .kbpath { fill: none; stroke: var(--l1); stroke-width: 1.6; }
   .hx .ah-kb { fill: var(--l1); }
   .hx .elabel.kbl { fill: color-mix(in srgb, var(--l1) 85%, var(--ink)); font-weight: 600; }
+  .hx .k-intent rect { fill: color-mix(in srgb, var(--l2) 14%, var(--card)); stroke: var(--l2); stroke-width: 1.8; }
   .hx .k-mem rect { fill: color-mix(in srgb, var(--l5) 12%, var(--card)); stroke: var(--l5); }
   .panel a { color: var(--l1); }
   .hx .loopbox { fill: color-mix(in srgb, var(--accent) 5%, transparent); stroke: var(--accent); stroke-width: 2; }
@@ -248,6 +249,7 @@
   <nav>
     <a href="#inner">Harness 内部结构</a>
     <a href="#layers">六层架构</a>
+    <a href="#intent">意图识别</a>
     <a href="#gate">工具闸门</a>
     <a href="#memory">记忆模块</a>
     <a href="#compress">上下文压缩</a>
@@ -263,9 +265,9 @@
 <!-- ================= 内部结构 ================= -->
 <section id="inner">
   <h2>Harness 内部结构</h2>
-  <p class="sub">从上往下：一次触发经过准入、Run 管理、上下文装配进入 loop；loop 的每个工具调用都先过右侧的闸门；结束后只产出事件，由消费者写库。点击任意模块，下方显示说明。</p>
+  <p class="sub">从上往下：一次触发经过意图识别、准入、Run 管理、上下文装配进入 loop；loop 的每个工具调用都先过右侧的闸门；结束后只产出事件，由消费者写库。点击任意模块，下方显示说明。</p>
   <div class="card">
-    <svg class="hx" viewBox="0 0 960 1920" role="img" aria-label="自研 harness 内部结构">
+    <svg class="hx" viewBox="0 0 960 2050" role="img" aria-label="自研 harness 内部结构">
       <defs>
         <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker>
         <marker id="al" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah-learn"/></marker>
@@ -279,124 +281,127 @@
         <path d="M300 120V168"/>
         <path d="M300 250V298"/>
         <path d="M300 380V428"/>
-        <path d="M300 510V568"/>
-        <path d="M620 470H512"/>
-        <path d="M510 930H618"/>
-        <path d="M680 1000V1038"/>
-        <path d="M820 1000V1038"/>
-        <path d="M310 1100V1228"/>
-        <path d="M300 1326V1518" class="dash"/>
-        <path d="M240 1580V1638"/>
-        <path d="M680 1580V1638"/>
-        <path d="M680 1720V1778"/>
-        <path d="M750 1326V1368"/>
-        <path d="M840 860V564" class="dash"/>
+        <path d="M300 510V558"/>
+        <path d="M300 640V698"/>
+        <path d="M620 600H512"/>
+        <path d="M510 1060H618"/>
+        <path d="M680 1130V1168"/>
+        <path d="M820 1130V1168"/>
+        <path d="M310 1230V1358"/>
+        <path d="M300 1456V1648" class="dash"/>
+        <path d="M240 1710V1768"/>
+        <path d="M680 1710V1768"/>
+        <path d="M680 1850V1908"/>
+        <path d="M750 1456V1498"/>
+        <path d="M840 990V694" class="dash"/>
       </g>
       <g class="cycle" marker-end="url(#ah)">
-        <path d="M310 710V758"/>
         <path d="M310 840V888"/>
         <path d="M310 970V1018"/>
-        <path d="M110 1060H70V670H108"/>
+        <path d="M310 1100V1148"/>
+        <path d="M110 1190H70V800H108"/>
       </g>
-      <text class="elabel" x="312" y="545">进入 loop</text>
-      <text class="elabel" x="548" y="460">注入</text>
-      <text class="elabel" x="526" y="918">每个调用</text>
-      <text class="elabel" x="688" y="1026">需要人</text>
-      <text class="elabel" x="828" y="1026">放行</text>
-      <text class="elabel" x="830" y="786" text-anchor="end">remember 写入</text>
-      <text class="elabel" x="830" y="806" text-anchor="end">过闸门</text>
-      <text class="elabel" x="322" y="1200">都没有</text>
-      <text class="elabel" x="312" y="1430">产出事件</text>
-      <text class="elabel" x="518" y="1268">run 结束后</text>
-      <text class="elabel" x="518" y="1300">（异步）</text>
-      <text class="elabel" x="688" y="1760">每周 / 发版前</text>
-      <text class="elabel hot" x="56" y="865" text-anchor="middle" transform="rotate(-90 56 865)">有工具结果或插话，回到 ①</text>
+      <text class="elabel" x="312" y="675">进入 loop</text>
+      <text class="elabel" x="548" y="590">注入</text>
+      <text class="elabel" x="526" y="1048">每个调用</text>
+      <text class="elabel" x="688" y="1156">需要人</text>
+      <text class="elabel" x="828" y="1156">放行</text>
+      <text class="elabel" x="830" y="916" text-anchor="end">remember 写入</text>
+      <text class="elabel" x="830" y="936" text-anchor="end">过闸门</text>
+      <text class="elabel" x="322" y="1330">都没有</text>
+      <text class="elabel" x="312" y="1560">产出事件</text>
+      <text class="elabel" x="518" y="1398">run 结束后</text>
+      <text class="elabel" x="518" y="1430">（异步）</text>
+      <text class="elabel" x="688" y="1890">每周 / 发版前</text>
+      <text class="elabel hot" x="56" y="995" text-anchor="middle" transform="rotate(-90 56 995)">有工具结果或插话，回到 ①</text>
 
       <!-- main flow -->
       <g class="nd k-entry" data-id="trigger"><rect x="90" y="40" width="420" height="80" rx="10"/>
         <text class="n" x="114" y="74">触发</text><text class="d" x="114" y="100">聊天消息 · 定时任务 · Webhook · bot 委派</text></g>
-      <g class="nd k-orch" data-id="admit"><rect x="90" y="170" width="420" height="80" rx="10"/>
-        <text class="n" x="114" y="204">准入 admit()</text><text class="d" x="114" y="230">开始新 run、排队，或作为插话注入</text></g>
-      <g class="nd k-orch" data-id="run"><rect x="90" y="300" width="420" height="80" rx="10"/>
-        <text class="n" x="114" y="334">Run 管理</text><text class="d" x="114" y="360">认领租约 · checkpoint · 固定模型 · 续约</text></g>
-      <g class="nd k-orch" data-id="context"><rect x="90" y="430" width="420" height="80" rx="10"/>
-        <text class="n" x="114" y="464">上下文装配</text><text class="d" x="114" y="490">指令 → 记忆 → 压缩历史 → 本轮状态</text></g>
+      <g class="nd k-intent" data-id="intent"><rect x="90" y="170" width="420" height="80" rx="10"/>
+        <text class="n" x="114" y="204">意图识别</text><text class="d" x="114" y="230">规则 → 接上文 → 语义召回 → 小模型 · 产出意图帧</text></g>
+      <g class="nd k-orch" data-id="admit"><rect x="90" y="300" width="420" height="80" rx="10"/>
+        <text class="n" x="114" y="334">准入 admit()</text><text class="d" x="114" y="360">开始新 run、排队，或作为插话注入</text></g>
+      <g class="nd k-orch" data-id="run"><rect x="90" y="430" width="420" height="80" rx="10"/>
+        <text class="n" x="114" y="464">Run 管理</text><text class="d" x="114" y="490">认领租约 · checkpoint · 固定模型 · 续约</text></g>
+      <g class="nd k-orch" data-id="context"><rect x="90" y="560" width="420" height="80" rx="10"/>
+        <text class="n" x="114" y="594">上下文装配</text><text class="d" x="114" y="620">指令 → 记忆 → 压缩历史 → 本轮状态</text></g>
 
       <!-- loop -->
-      <rect class="loopbox" x="40" y="570" width="520" height="600" rx="12"/>
-      <text class="looplabel" x="64" y="608">Agent Loop（AgentRuntime 接口）</text>
-      <g class="nd k-loop" data-id="l1"><rect x="110" y="630" width="400" height="80" rx="10"/>
-        <text class="n" x="134" y="664">① 准备本轮</text><text class="d" x="134" y="690">插话注入 · 工具增减 · 必要时压缩</text></g>
-      <g class="nd k-loop" data-id="l2"><rect x="110" y="760" width="400" height="80" rx="10"/>
-        <text class="n" x="134" y="794">② 调用模型</text><text class="d" x="134" y="820">流式输出 · 截断时整批工具调用作废</text></g>
-      <g class="nd k-loop" data-id="l3"><rect x="110" y="890" width="400" height="80" rx="10"/>
-        <text class="n" x="134" y="924">③ 执行工具</text><text class="d" x="134" y="950">先过闸门 · 只读并行、写入串行</text></g>
-      <g class="nd k-loop" data-id="l4"><rect x="110" y="1020" width="400" height="80" rx="10"/>
-        <text class="n" x="134" y="1054">④ finishTurn</text><text class="d" x="134" y="1080">存 checkpoint · 判断继续或结束</text></g>
+      <rect class="loopbox" x="40" y="700" width="520" height="600" rx="12"/>
+      <text class="looplabel" x="64" y="738">Agent Loop（AgentRuntime 接口）</text>
+      <g class="nd k-loop" data-id="l1"><rect x="110" y="760" width="400" height="80" rx="10"/>
+        <text class="n" x="134" y="794">① 准备本轮</text><text class="d" x="134" y="820">插话注入 · 工具增减 · 必要时压缩</text></g>
+      <g class="nd k-loop" data-id="l2"><rect x="110" y="890" width="400" height="80" rx="10"/>
+        <text class="n" x="134" y="924">② 调用模型</text><text class="d" x="134" y="950">流式输出 · 截断时整批工具调用作废</text></g>
+      <g class="nd k-loop" data-id="l3"><rect x="110" y="1020" width="400" height="80" rx="10"/>
+        <text class="n" x="134" y="1054">③ 执行工具</text><text class="d" x="134" y="1080">先过闸门 · 只读并行、写入串行</text></g>
+      <g class="nd k-loop" data-id="l4"><rect x="110" y="1150" width="400" height="80" rx="10"/>
+        <text class="n" x="134" y="1184">④ finishTurn</text><text class="d" x="134" y="1210">存 checkpoint · 判断继续或结束</text></g>
 
-      <g class="nd k-orch" data-id="stop"><rect x="90" y="1230" width="420" height="96" rx="10"/>
-        <text class="n" x="114" y="1264">结束</text><text class="d" x="114" y="1290">onStop 钩子可要求继续；</text><text class="d" x="114" y="1312">否则发回复、释放资源、启动下一个 run</text></g>
+      <g class="nd k-orch" data-id="stop"><rect x="90" y="1360" width="420" height="96" rx="10"/>
+        <text class="n" x="114" y="1394">结束</text><text class="d" x="114" y="1420">onStop 钩子可要求继续；</text><text class="d" x="114" y="1442">否则发回复、释放资源、启动下一个 run</text></g>
 
       <!-- right column -->
-      <g class="nd k-kbsrc" data-id="kbsrc"><rect x="620" y="170" width="260" height="36" rx="18"/>
-        <text class="n" x="750" y="194" text-anchor="middle" style="font-size:14px">企业数据源 · 增量同步</text></g>
-      <g class="nd k-kb" data-id="kb"><rect x="620" y="240" width="260" height="140" rx="10"/>
-        <text class="n" x="644" y="272">资产库 · 知识库</text>
-        <text class="d" x="644" y="298">知识地图常驻上下文</text>
-        <text class="d" x="644" y="318">本轮消息自动预取</text>
-        <text class="d" x="644" y="338">kb_search / kb_read 按需</text>
-        <text class="d" x="644" y="358">权限随源 · 带引用</text></g>
-      <path class="kbpath" d="M750 206V238" marker-end="url(#akb)"/>
-      <path class="kbpath" d="M620 310H540V452H512" marker-end="url(#akb)"/>
-      <text class="elabel kbl" x="536" y="414" text-anchor="end">知识地图 · 预取</text>
-      <g class="nd k-mem" data-id="memory"><rect x="620" y="400" width="260" height="162" rx="10"/>
-        <text class="n" x="644" y="434">记忆服务 · 技能库</text>
-        <text class="d" x="644" y="460">bot 私有 · 成员私有</text>
-        <text class="d" x="644" y="480">空间共享 · 组织共享</text>
-        <text class="d" x="644" y="500">按预算注入 · 召回</text>
-        <text class="d" x="644" y="520">后台整理 · 过期归档</text>
-        <text class="d" x="644" y="540">技能：名称常驻，全文按需</text></g>
-      <g class="nd k-watch" data-id="supervisor"><rect x="620" y="610" width="200" height="140" rx="10"/>
-        <text class="n" x="640" y="642">监督者 · 子任务树</text>
-        <text class="d" x="640" y="668">任务契约 · 树形上限</text>
-        <text class="d" x="640" y="690">每 K 步跑偏检查</text>
-        <text class="d" x="640" y="712">验收闸门 · 返工 ≤ 2</text>
-        <text class="d" x="640" y="734">第 2 次偏离上报</text></g>
-      <path class="watchpath" d="M620 668H564" marker-end="url(#aw)"/>
-      <text class="elabel watch" x="574" y="660">纠偏</text>
-      <g class="nd k-safe" data-id="gate"><rect x="620" y="860" width="260" height="140" rx="10"/>
-        <text class="n" x="644" y="894">工具闸门</text>
-        <text class="d" x="644" y="920">Block → 强制问人 → 污点</text>
-        <text class="d" x="644" y="940">→ Allow → 审批模式</text>
-        <text class="d" x="644" y="960">Safety floor 始终兜底</text>
-        <text class="d" x="644" y="980">每轮令牌校验</text></g>
-      <g class="nd k-safe" data-id="approval"><rect x="620" y="1040" width="120" height="110" rx="10"/>
-        <text class="n" x="638" y="1074">审批</text><text class="d" x="638" y="1098">卡片问人</text><text class="d" x="638" y="1118">或审批模型</text><text class="d" x="638" y="1138">本轮暂停</text></g>
-      <g class="nd k-exec" data-id="exec"><rect x="760" y="1040" width="120" height="110" rx="10"/>
-        <text class="n" x="778" y="1074">执行</text><text class="d" x="778" y="1098">工作区容器</text><text class="d" x="778" y="1118">连接器 · MCP</text><text class="d" x="778" y="1138">子 agent</text></g>
+      <g class="nd k-kbsrc" data-id="kbsrc"><rect x="620" y="300" width="260" height="36" rx="18"/>
+        <text class="n" x="750" y="324" text-anchor="middle" style="font-size:14px">企业数据源 · 增量同步</text></g>
+      <g class="nd k-kb" data-id="kb"><rect x="620" y="370" width="260" height="140" rx="10"/>
+        <text class="n" x="644" y="402">资产库 · 知识库</text>
+        <text class="d" x="644" y="428">知识地图常驻上下文</text>
+        <text class="d" x="644" y="448">本轮消息自动预取</text>
+        <text class="d" x="644" y="468">kb_search / kb_read 按需</text>
+        <text class="d" x="644" y="488">权限随源 · 带引用</text></g>
+      <path class="kbpath" d="M750 336V368" marker-end="url(#akb)"/>
+      <path class="kbpath" d="M620 440H540V582H512" marker-end="url(#akb)"/>
+      <text class="elabel kbl" x="536" y="544" text-anchor="end">知识地图 · 预取</text>
+      <g class="nd k-mem" data-id="memory"><rect x="620" y="530" width="260" height="162" rx="10"/>
+        <text class="n" x="644" y="564">记忆服务 · 技能库</text>
+        <text class="d" x="644" y="590">bot 私有 · 成员私有</text>
+        <text class="d" x="644" y="610">空间共享 · 组织共享</text>
+        <text class="d" x="644" y="630">按预算注入 · 召回</text>
+        <text class="d" x="644" y="650">后台整理 · 过期归档</text>
+        <text class="d" x="644" y="670">技能：名称常驻，全文按需</text></g>
+      <g class="nd k-watch" data-id="supervisor"><rect x="620" y="740" width="200" height="140" rx="10"/>
+        <text class="n" x="640" y="772">监督者 · 子任务树</text>
+        <text class="d" x="640" y="798">任务契约 · 树形上限</text>
+        <text class="d" x="640" y="820">每 K 步跑偏检查</text>
+        <text class="d" x="640" y="842">验收闸门 · 返工 ≤ 2</text>
+        <text class="d" x="640" y="864">第 2 次偏离上报</text></g>
+      <path class="watchpath" d="M620 798H564" marker-end="url(#aw)"/>
+      <text class="elabel watch" x="574" y="790">纠偏</text>
+      <g class="nd k-safe" data-id="gate"><rect x="620" y="990" width="260" height="140" rx="10"/>
+        <text class="n" x="644" y="1024">工具闸门</text>
+        <text class="d" x="644" y="1050">Block → 强制问人 → 污点</text>
+        <text class="d" x="644" y="1070">→ Allow → 审批模式</text>
+        <text class="d" x="644" y="1090">Safety floor 始终兜底</text>
+        <text class="d" x="644" y="1110">每轮令牌校验</text></g>
+      <g class="nd k-safe" data-id="approval"><rect x="620" y="1170" width="120" height="110" rx="10"/>
+        <text class="n" x="638" y="1204">审批</text><text class="d" x="638" y="1228">卡片问人</text><text class="d" x="638" y="1248">或审批模型</text><text class="d" x="638" y="1268">本轮暂停</text></g>
+      <g class="nd k-exec" data-id="exec"><rect x="760" y="1170" width="120" height="110" rx="10"/>
+        <text class="n" x="778" y="1204">执行</text><text class="d" x="778" y="1228">工作区容器</text><text class="d" x="778" y="1248">连接器 · MCP</text><text class="d" x="778" y="1268">子 agent</text></g>
 
       <!-- events & storage -->
-      <g class="nd bus" data-id="events"><rect x="40" y="1520" width="840" height="60" rx="10"/>
-        <text class="n" x="64" y="1557">事件流</text><text class="d" x="140" y="1557">text · tool_start / tool_end · ask · approval · steered · usage · checkpoint · done</text></g>
-      <g class="nd k-store" data-id="consumer"><rect x="40" y="1640" width="400" height="80" rx="10"/>
-        <text class="n" x="64" y="1674">事件消费者</text><text class="d" x="64" y="1700">写库 · SSE 推送 · 记账 · 检查租约</text></g>
-      <g class="nd k-store" data-id="db"><rect x="480" y="1640" width="400" height="80" rx="10"/>
-        <text class="n" x="504" y="1674">PostgreSQL</text><text class="d" x="504" y="1700">runs · messages · effects · proposals</text></g>
+      <g class="nd bus" data-id="events"><rect x="40" y="1650" width="840" height="60" rx="10"/>
+        <text class="n" x="64" y="1687">事件流</text><text class="d" x="140" y="1687">text · tool_start / tool_end · ask · approval · steered · usage · checkpoint · done</text></g>
+      <g class="nd k-store" data-id="consumer"><rect x="40" y="1770" width="400" height="80" rx="10"/>
+        <text class="n" x="64" y="1804">事件消费者</text><text class="d" x="64" y="1830">写库 · SSE 推送 · 记账 · 检查租约</text></g>
+      <g class="nd k-store" data-id="db"><rect x="480" y="1770" width="400" height="80" rx="10"/>
+        <text class="n" x="504" y="1804">PostgreSQL</text><text class="d" x="504" y="1830">runs · messages · effects · proposals</text></g>
 
       <!-- learning loop -->
       <g class="learnpath" marker-end="url(#al)">
-        <path d="M510 1278H618"/>
-        <path d="M880 1418H912V481H882"/>
+        <path d="M510 1408H618"/>
+        <path d="M880 1548H912V611H882"/>
       </g>
-      <text class="elabel learn" x="930" y="950" text-anchor="middle" transform="rotate(90 930 950)">写入新版本：记忆 / 技能（可回滚）</text>
-      <g class="nd k-learn" data-id="reflect"><rect x="620" y="1230" width="260" height="96" rx="10"/>
-        <text class="n" x="644" y="1264">反思任务</text><text class="d" x="644" y="1290">便宜模型读本次对话与信号</text><text class="d" x="644" y="1310">纠正 · 点评 · 拒批 · 任务成败</text></g>
-      <g class="nd k-learn" data-id="proposals"><rect x="620" y="1370" width="260" height="96" rx="10"/>
-        <text class="n" x="644" y="1404">提议与分级放行</text><text class="d" x="644" y="1430">记忆私有自动 · 共享过闸门</text><text class="d" x="644" y="1450">技能出草稿 · 指令必须问人</text></g>
-      <g class="nd k-learn" data-id="evals"><rect x="480" y="1780" width="400" height="80" rx="10"/>
-        <text class="n" x="504" y="1814">离线评测</text><text class="d" x="504" y="1840">失败 run → 评测用例 → 改提示词 → 灰度发版</text></g>
+      <text class="elabel learn" x="930" y="1080" text-anchor="middle" transform="rotate(90 930 1080)">写入新版本：记忆 / 技能（可回滚）</text>
+      <g class="nd k-learn" data-id="reflect"><rect x="620" y="1360" width="260" height="96" rx="10"/>
+        <text class="n" x="644" y="1394">反思任务</text><text class="d" x="644" y="1420">便宜模型读本次对话与信号</text><text class="d" x="644" y="1440">纠正 · 点评 · 拒批 · 任务成败</text></g>
+      <g class="nd k-learn" data-id="proposals"><rect x="620" y="1500" width="260" height="96" rx="10"/>
+        <text class="n" x="644" y="1534">提议与分级放行</text><text class="d" x="644" y="1560">记忆私有自动 · 共享过闸门</text><text class="d" x="644" y="1580">技能出草稿 · 指令必须问人</text></g>
+      <g class="nd k-learn" data-id="evals"><rect x="480" y="1910" width="400" height="80" rx="10"/>
+        <text class="n" x="504" y="1944">离线评测</text><text class="d" x="504" y="1970">失败 run → 评测用例 → 改提示词 → 灰度发版</text></g>
 
-      <text class="elabel" x="40" y="1902">蓝色箭头是 loop 的循环；橙色箭头是学习闭环；虚线表示只产出事件或写入记忆。</text>
+      <text class="elabel" x="40" y="2032">蓝色箭头是 loop 的循环；橙色箭头是学习闭环；虚线表示只产出事件或写入记忆。</text>
     </svg>
     <div class="legend">
       <span style="--c: var(--l1)">接入 / 资产库</span>
@@ -427,6 +432,7 @@
   <div class="band" style="--c: var(--l2)">
     <div class="band-label"><b>编排层</b><span>应用服务，单进程</span></div>
     <div class="nodes">
+      <div class="node"><b><a href="#intent" style="color:inherit">意图识别 ↗</a></b><small>规则 · 接上文 · 语义 · 小模型</small></div>
       <div class="node"><b>准入 admit()</b><small>开始、排队或插话</small></div>
       <div class="node"><b>Run 管理</b><small>租约 · checkpoint</small></div>
       <div class="node"><b>上下文装配</b><small>指令、记忆、历史</small></div>
@@ -471,6 +477,155 @@
       <div class="node"><b><a href="#kb" style="color:inherit">资产库 · 知识库 ↗</a></b><small>文档索引 · 资产文件 · 增量同步</small></div>
       <div class="node"><b>工作区卷</b><small>文件产出，每日备份</small></div>
       <div class="node"><b>审计与用量</b><small>工具调用、token、花费</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 意图识别 ================= -->
+<section id="intent">
+  <h2>意图识别</h2>
+  <p class="sub">每条消息先判断“这是什么、该交给谁、要预载什么、用哪档模型、要不要先问清楚”。由便宜到昂贵逐级判断，大多数消息在前两级就有结论；只有拿不准时才调用小模型，仍拿不准就问一次。</p>
+  <div class="card">
+    <div class="flow-wrap">
+<svg class="flow" viewBox="0 0 780 970" role="img" aria-label="意图识别：由便宜到昂贵逐级判断，产出意图帧">
+<defs><marker id="itf-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker><marker id="itf-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--l1)"/></marker></defs>
+<text x="24" y="24" font-size="15" font-weight="600" fill="var(--ink)">意图识别：由便宜到昂贵逐级判断，产出意图帧</text>
+<path d="M260 92V116" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#itf-a)"/>
+<path d="M370 150H468" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#itf-a)"/>
+<path d="M260 182V206" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#itf-a)"/>
+<path d="M370 240H468" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#itf-a)"/>
+<path d="M260 272V298" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#itf-a)"/>
+<path d="M260 356V378" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#itf-a)"/>
+<path d="M370 412H468" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#itf-a)"/>
+<path d="M260 444V474" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#itf-a)"/>
+<path d="M260 532V556" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#itf-a)"/>
+<path d="M370 590H468" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#itf-a)"/>
+<path d="M260 622V650" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#itf-a)"/>
+<path d="M150 680H40V74H158" fill="none" stroke="var(--l1)" stroke-width="1.3" stroke-dasharray="5 3" marker-end="url(#itf-ah)"/>
+<path d="M736 150H756" fill="none" stroke="var(--muted)" stroke-width="1.3"/>
+<path d="M736 240H756" fill="none" stroke="var(--muted)" stroke-width="1.3"/>
+<path d="M736 412H756" fill="none" stroke="var(--muted)" stroke-width="1.3"/>
+<path d="M736 590H756V722H600V738" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#itf-a)"/>
+<path d="M756 150V590" fill="none" stroke="var(--muted)" stroke-width="1.3"/>
+<path d="M90 812V860" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#itf-a)"/>
+<path d="M235 812V860" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#itf-a)"/>
+<path d="M380 812V860" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#itf-a)"/>
+<path d="M525 812V860" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#itf-a)"/>
+<path d="M670 812V860" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#itf-a)"/>
+<rect x="160" y="56" width="200" height="36" rx="18.0" fill="var(--card)" stroke="var(--muted)" stroke-width="1.3"/>
+<text x="260.0" y="78.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">新消息到达</text>
+<polygon points="260,118 370,150 260,182 150,150" fill="var(--card)" stroke="var(--muted)" stroke-width="1.3"/>
+<text x="260" y="154" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">① 规则命中？</text>
+<rect x="470" y="126" width="266" height="48" rx="8" fill="color-mix(in srgb, var(--l4) 10%, var(--card))" stroke="var(--l4)" stroke-width="1.3"/>
+<text x="603.0" y="146.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">直接路由</text>
+<text x="603.0" y="162.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">/命令 · @bot · 卡片按钮 · 停止</text>
+<polygon points="260,208 370,240 260,272 150,240" fill="var(--card)" stroke="var(--muted)" stroke-width="1.3"/>
+<text x="260" y="244" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">② 接着上文？</text>
+<rect x="470" y="216" width="266" height="48" rx="8" fill="color-mix(in srgb, var(--l4) 10%, var(--card))" stroke="var(--l4)" stroke-width="1.3"/>
+<text x="603.0" y="236.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">接回原处</text>
+<text x="603.0" y="252.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">回填待答提问或审批 · 作为插话注入</text>
+<rect x="150" y="300" width="220" height="56" rx="8" fill="var(--card)" stroke="var(--muted)" stroke-width="1.3"/>
+<text x="260.0" y="324.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">③ 语义召回候选</text>
+<text x="260.0" y="340.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">向量匹配意图目录 · 取前 3 个</text>
+<polygon points="260,380 370,412 260,444 150,412" fill="var(--card)" stroke="var(--muted)" stroke-width="1.3"/>
+<text x="260" y="416" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">置信度够高？</text>
+<rect x="470" y="388" width="266" height="48" rx="8" fill="color-mix(in srgb, var(--l4) 10%, var(--card))" stroke="var(--l4)" stroke-width="1.3"/>
+<text x="603.0" y="408.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">直接路由</text>
+<text x="603.0" y="424.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">记录候选与置信度</text>
+<rect x="150" y="476" width="220" height="56" rx="8" fill="color-mix(in srgb, var(--l1) 10%, var(--card))" stroke="var(--l1)" stroke-width="2"/>
+<text x="260.0" y="500.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">④ 小模型分类</text>
+<text x="260.0" y="516.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">结构化输出意图帧</text>
+<polygon points="260,558 370,590 260,622 150,590" fill="var(--card)" stroke="var(--muted)" stroke-width="1.3"/>
+<text x="260" y="594" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">足够确定？</text>
+<rect x="470" y="566" width="266" height="48" rx="8" fill="color-mix(in srgb, var(--l4) 10%, var(--card))" stroke="var(--l4)" stroke-width="1.3"/>
+<text x="603.0" y="586.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">路由并写明假设</text>
+<text x="603.0" y="602.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">回复里说明“我理解为……”</text>
+<rect x="150" y="652" width="220" height="56" rx="8" fill="color-mix(in srgb, var(--l5) 10%, var(--card))" stroke="var(--l5)" stroke-width="1.3"/>
+<text x="260.0" y="676.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">澄清一次</text>
+<text x="260.0" y="692.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">ask_user 给 2–4 个选项</text>
+<rect x="24" y="740" width="712" height="72" rx="8" fill="color-mix(in srgb, var(--l1) 10%, var(--card))" stroke="var(--l1)" stroke-width="2"/>
+<text x="380.0" y="764.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">意图帧（写在 run 上）</text>
+<text x="380.0" y="780.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">类型 · 目标 bot · 技能 · 知识集合 · 槽位 · 风险 · 模型档位 · 置信度</text>
+<text x="380.0" y="796.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">只影响路由和加载，不授予任何权限；工具调用仍由闸门判断</text>
+<rect x="24" y="862" width="132" height="56" rx="8" fill="var(--card)" stroke="var(--muted)" stroke-width="1.3"/>
+<text x="90.0" y="886.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">准入 admit()</text>
+<text x="90.0" y="902.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">新 run · 插话 · 排队</text>
+<rect x="169" y="862" width="132" height="56" rx="8" fill="var(--card)" stroke="var(--muted)" stroke-width="1.3"/>
+<text x="235.0" y="886.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">上下文装配</text>
+<text x="235.0" y="902.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">预载技能与知识</text>
+<rect x="314" y="862" width="132" height="56" rx="8" fill="var(--card)" stroke="var(--muted)" stroke-width="1.3"/>
+<text x="380.0" y="886.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">模型档位</text>
+<text x="380.0" y="902.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">简单问答用小模型</text>
+<rect x="459" y="862" width="132" height="56" rx="8" fill="var(--card)" stroke="var(--muted)" stroke-width="1.3"/>
+<text x="525.0" y="886.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">任务契约</text>
+<text x="525.0" y="902.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">生成目标与验收</text>
+<rect x="604" y="862" width="132" height="56" rx="8" fill="var(--card)" stroke="var(--muted)" stroke-width="1.3"/>
+<text x="670.0" y="886.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">学习信号</text>
+<text x="670.0" y="902.0" text-anchor="middle" font-size="11.5" fill="var(--muted)">纠正 → 反思任务</text>
+<text x="380" y="142" text-anchor="start" font-size="11.5" font-weight="600" fill="var(--muted)">是</text>
+<text x="268" y="200" text-anchor="start" font-size="11.5" font-weight="600" fill="var(--muted)">否</text>
+<text x="380" y="232" text-anchor="start" font-size="11.5" font-weight="600" fill="var(--muted)">是</text>
+<text x="268" y="290" text-anchor="start" font-size="11.5" font-weight="600" fill="var(--muted)">否</text>
+<text x="380" y="404" text-anchor="start" font-size="11.5" font-weight="600" fill="var(--muted)">是</text>
+<text x="268" y="466" text-anchor="start" font-size="11.5" font-weight="600" fill="var(--muted)">否</text>
+<text x="380" y="582" text-anchor="start" font-size="11.5" font-weight="600" fill="var(--muted)">是</text>
+<text x="268" y="642" text-anchor="start" font-size="11.5" font-weight="600" fill="var(--muted)">否</text>
+<text x="48" y="400" text-anchor="start" font-size="11.5" font-weight="600" fill="var(--l1)">用户回答后重新识别</text>
+<text x="24" y="732" text-anchor="start" font-size="11.5" font-weight="600" fill="var(--muted)">所有出口都产出意图帧，交给下游：</text>
+<g><rect x="24" y="936" width="34" height="18" rx="9" fill="var(--card)" stroke="var(--muted)"/><text x="64" y="950" font-size="11.5" fill="var(--muted)">开始 / 结束</text><rect x="150" y="936" width="34" height="18" rx="3" fill="var(--card)" stroke="var(--muted)"/><text x="190" y="950" font-size="11.5" fill="var(--muted)">处理</text><polygon points="246,935 262,945 246,955 230,945" fill="var(--card)" stroke="var(--muted)"/><text x="270" y="950" font-size="11.5" fill="var(--muted)">判断</text><text x="330" y="950" font-size="11.5" fill="var(--muted)">绿 = 直接路由，黄 = 澄清，蓝 = 核心产出</text></g>
+</svg>
+
+    </div>
+  </div>
+
+  <div class="mem-grid" style="margin-top:14px">
+    <div class="card">
+      <h4 class="mh">四级判断</h4>
+      <table class="walk">
+        <thead><tr><th>级别</th><th>判断依据</th><th>成本</th></tr></thead>
+        <tbody>
+          <tr><td>① 规则</td><td>斜杠命令、@某个 bot、卡片按钮、“停止 / 取消”等固定说法、附件类型</td><td>约 0</td></tr>
+          <tr><td>② 接上文</td><td>是否在回答待答的提问或审批；是否是对上一条回答的纠正；是否在补充正在跑的任务</td><td>一次查库</td></tr>
+          <tr><td>③ 语义召回</td><td>把消息向量和意图目录比对，取前 3 个候选及分数</td><td>一次向量检索</td></tr>
+          <tr><td>④ 小模型</td><td>候选分数接近或都偏低时，用便宜模型输出结构化意图帧</td><td>一次小模型调用</td></tr>
+        </tbody>
+      </table>
+      <p class="note">仍拿不准时用 <code>ask_user</code> 给 2–4 个选项澄清一次；高风险意图（付款、群发、删除）宁可多问一次。</p>
+    </div>
+    <div class="card">
+      <h4 class="mh">意图帧：下游怎么用</h4>
+      <ul class="forget">
+        <li><b>准入 admit()</b>：按意图类型决定开新 run、作为插话注入，还是排队。</li>
+        <li><b>上下文装配</b>：预载对应技能全文和知识集合，减少模型自己摸索。</li>
+        <li><b>模型档位</b>：闲聊和简单问答用小模型，复杂任务用主模型。</li>
+        <li><b>任务契约</b>：委派时由意图帧生成目标和验收标准的初稿。</li>
+        <li><b>学习信号</b>：识别为“纠正”的消息直接进入反思任务。</li>
+        <li><b>群聊</b>：被 @ 的 bot 回答；没有 @ 时按意图选最合适的 bot，拿不准交给群主 bot。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="mem-grid" style="margin-top:14px">
+    <div class="card">
+      <h4 class="mh">意图目录从哪来</h4>
+      <ul class="forget">
+        <li>每个 bot 的“别的 bot 怎么看它”的一句话描述。</li>
+        <li>技能库的名称与简介、定时任务、知识集合简介。</li>
+        <li>每个意图附若干例句，存成向量，供第 ③ 级比对。</li>
+        <li>反思任务发现新的高频请求或误判时，提议新增意图或补充例句，经管理员确认后生效。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4 class="mh">安全、度量与数据模型</h4>
+      <ul class="forget">
+        <li><b>意图不授予权限</b>：识别结果只影响路由和加载，真正的工具调用仍由闸门判断；消息内容按不可信输入处理。</li>
+        <li><b>运行中变题</b>：插话只对新消息重新识别；如果是新话题，另开 run，不污染当前任务。</li>
+        <li><b>度量</b>：路由准确率、澄清率、被用户改派的比例；离线评测维护一套带标注的例句。</li>
+      </ul>
+<pre class="schema">intent_catalog(id, space_id, name, description, examples,
+               target_bot, skills, collections, risk)
+run_intents(run_id, frame jsonb, method, confidence,
+            corrected_to, created_at)</pre>
     </div>
   </div>
 </section>
@@ -1251,6 +1406,13 @@ const D = {
     "每个来源都带上溯源标签：来自谁、属于哪个空间、有什么权限。",
     "定时任务就是带时间表的提示词，到点生成一次 run，不做可视化工作流。"],
     ref: "参考：Rakazo 的 routine 与 webhook；OpenMausBot 的 app-triggers" },
+  intent: { c: C.l2, tag: "编排", title: "意图识别", link: "#intent", points: [
+    "由便宜到昂贵四级判断：① 规则（命令、@、按钮）→ ② 接上文（回答提问、纠正、补充任务）→ ③ 语义召回意图目录 → ④ 小模型结构化分类。",
+    "仍拿不准就用 ask_user 给 2–4 个选项澄清一次；高风险意图宁可多问。",
+    "产出意图帧：类型、目标 bot、技能、知识集合、槽位、风险、模型档位、置信度。",
+    "意图帧交给准入、上下文装配、模型档位、任务契约和学习信号使用。",
+    "意图只影响路由和加载，不授予任何权限。"],
+    ref: "参考：OpenMausBot 群聊的快速决策模型选人；Claude Code 技能按描述匹配后再加载全文" },
   admit: { c: C.l2, tag: "编排", title: "准入 admit()", points: [
     "一个纯函数，输入是场景（私聊、群聊、无人值守、bot 间消息）和当前状态，输出 start / queue / steer / refuse。",
     "私聊里 bot 正忙时，新消息默认作为插话注入正在跑的 run。",
@@ -1391,7 +1553,7 @@ function show(id) {
   panel.innerHTML =
     `<div class="ph"><span class="tag">${d.tag}</span><h3>${esc(d.title)}</h3>` +
     `<div class="ref">${esc(d.ref)}</div>` +
-    (d.link ? `<p><a href="${d.link}">查看${({"#learning": "自学习", "#drift": "防跑偏", "#memory": "记忆模块", "#kb": "资产库", "#compress": "上下文压缩"})[d.link] || ""}详细设计 ↓</a></p>` : "") + `</div>` +
+    (d.link ? `<p><a href="${d.link}">查看${({"#learning": "自学习", "#drift": "防跑偏", "#memory": "记忆模块", "#kb": "资产库", "#compress": "上下文压缩", "#intent": "意图识别"})[d.link] || ""}详细设计 ↓</a></p>` : "") + `</div>` +
     `<ul>${d.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>`;
 }
 document.querySelectorAll(".hx .nd").forEach((g) => g.addEventListener("click", () => show(g.dataset.id)));
