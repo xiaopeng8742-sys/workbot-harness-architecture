@@ -228,6 +228,25 @@
   .phase .exit { border-top: 1px solid var(--line); padding-top: 8px; font-size: 12px; color: var(--muted); }
   .phase .exit b { color: var(--ink); display: block; font-size: 12px; }
 
+  .imap { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; margin: 6px 0 10px; }
+  .icat { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: color-mix(in srgb, var(--ink) 2%, var(--card)); }
+  .icat > b { display: block; font-size: 13px; margin-bottom: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-size: 12px; padding: 3px 9px; border-radius: 999px; cursor: help; border: 1px solid transparent; }
+  .chip.low { background: color-mix(in srgb, var(--l4) 14%, transparent); border-color: color-mix(in srgb, var(--l4) 35%, transparent); }
+  .chip.mid { background: color-mix(in srgb, var(--l5) 16%, transparent); border-color: color-mix(in srgb, var(--l5) 40%, transparent); }
+  .chip.high { background: color-mix(in srgb, var(--l3) 14%, transparent); border-color: color-mix(in srgb, var(--l3) 40%, transparent); }
+  details.ifull { margin-top: 12px; }
+  details.ifull summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--l1); padding: 6px 0; }
+  table.itable { max-width: none; margin-top: 8px; }
+  table.itable td:first-child { width: auto; }
+  table.itable td.catcell { background: color-mix(in srgb, var(--ink) 3%, var(--card)); vertical-align: top; border-right: 1px solid var(--line); }
+  table.itable td:nth-child(n+2) { white-space: normal; font-weight: 400; }
+  table.itable tr td:first-child:not(.catcell) { white-space: nowrap; }
+  .iex { margin-bottom: 12px; }
+  .iex:last-child { margin-bottom: 0; }
+  .iex-q { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+
   footer { max-width: 1680px; margin: 0 auto; padding: 0 28px 40px; color: var(--muted); font-size: 12px; }
 
   @media (max-width: 980px) {
@@ -575,6 +594,42 @@
 <g><rect x="24" y="936" width="34" height="18" rx="9" fill="var(--card)" stroke="var(--muted)"/><text x="64" y="950" font-size="11.5" fill="var(--muted)">开始 / 结束</text><rect x="150" y="936" width="34" height="18" rx="3" fill="var(--card)" stroke="var(--muted)"/><text x="190" y="950" font-size="11.5" fill="var(--muted)">处理</text><polygon points="246,935 262,945 246,955 230,945" fill="var(--card)" stroke="var(--muted)"/><text x="270" y="950" font-size="11.5" fill="var(--muted)">判断</text><text x="330" y="950" font-size="11.5" fill="var(--muted)">绿 = 直接路由，黄 = 澄清，蓝 = 核心产出</text></g>
 </svg>
 
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h4 class="mh">企业办公意图地图：11 类、36 种常见请求</h4>
+    <div class="imap"><div class="icat"><b>写作与文案</b><div class="chips"><span class="chip low" title="把这周的工单进展整理成周报">写周报 / 日报 / 总结</span><span class="chip low" title="给客户写封延期交付的致歉邮件">写邮件 / 通知</span><span class="chip low" title="给双十一活动写 5 条朋友圈文案">营销文案</span><span class="chip low" title="把这段话改正式一点，再翻成英文">改写 / 润色 / 翻译</span><span class="chip low" title="把刚才的会议录音整理成纪要和待办">会议纪要</span></div></div><div class="icat"><b>数据与表格</b><div class="chips"><span class="chip low" title="上个月华东区销售额多少，环比呢">查数</span><span class="chip low" title="把这个 Excel 按部门汇总，去掉重复行">表格处理</span><span class="chip low" title="做个本季度回款趋势图">图表 / 看板</span></div></div><div class="icat"><b>文档与知识</b><div class="chips"><span class="chip low" title="出差去上海住宿标准是多少">制度问答</span><span class="chip low" title="去年和 XX 公司签的合同在哪">找文件</span><span class="chip low" title="这份 80 页的招标文件，列出关键要求和截止时间">长文档总结</span><span class="chip low" title="用这份周报做一个 10 页的汇报 PPT">做 PPT / 文档</span></div></div><div class="icat"><b>编程开发</b><div class="chips"><span class="chip mid" title="写个脚本每天把邮件附件存到网盘">写脚本 / 小工具</span><span class="chip mid" title="这个报错是什么原因（附日志或截图）">查报错 / 改 bug</span><span class="chip mid" title="帮我写个查近 30 天活跃用户的 SQL">写 SQL</span><span class="chip high" title="生产环境 api 服务挂了，帮我重启一下">运维操作</span></div></div><div class="icat"><b>生图与视频</b><div class="chips"><span class="chip low" title="给周年庆做一张竖版海报，用公司蓝">生成海报 / 配图</span><span class="chip low" title="把这张产品图换成白底，裁成 1:1">改图</span><span class="chip mid" title="用这三张图做个 15 秒的产品介绍视频">生成短视频</span><span class="chip low" title="把报销审批流程画成流程图">画流程图 / 架构图</span></div></div><div class="icat"><b>定时与提醒</b><div class="chips"><span class="chip low" title="明早 9 点提醒我交报销">一次性提醒</span><span class="chip mid" title="每周五 5 点汇总本周工单发到项目群">周期任务</span><span class="chip mid" title="合同到期前 30 天提醒我；官网打不开就告诉我">监控提醒</span></div></div><div class="icat"><b>操作业务系统</b><div class="chips"><span class="chip high" title="在 OA 里帮我提交下周去深圳的出差申请">提交 / 录入</span><span class="chip low" title="看看 CRM 里 XX 客户最近的跟进记录">查系统信息</span><span class="chip high" title="把这 200 个客户导入 CRM">批量操作</span><span class="chip mid" title="去 XX 官网下载最新的价格表">网页操作</span></div></div><div class="icat"><b>沟通协作</b><div class="chips"><span class="chip high" title="把这份通知发给全体销售">发消息 / 邮件 / 群发</span><span class="chip mid" title="约张三李四周三下午开会，订个会议室">约会议 / 查日程</span><span class="chip mid" title="给王五建个待办，周五前交方案">建待办 / 派任务</span><span class="chip high" title="看看我有哪些待审批的；这个报销批了吧">处理审批</span></div></div><div class="icat"><b>钱相关</b><div class="chips"><span class="chip high" title="把这几张发票报销了；给供应商付这笔款">报销 / 付款</span></div></div><div class="icat"><b>关于 bot 本身</b><div class="chips"><span class="chip low" title="你能帮我做什么">闲聊 / 能力咨询</span><span class="chip mid" title="以后周报都先写风险；记住我叫张经理">设规则 / 记偏好</span><span class="chip low" title="不对，口径应该是含税的">纠正上一条</span></div></div><div class="icat"><b>复合任务</b><div class="chips"><span class="chip mid" title="调研三家竞品的定价，写成对比报告">调研 + 成文</span></div></div></div>
+    <p class="note">颜色表示风险：<span class="risk low">低</span> 可以直接做 · <span class="risk mid">中</span> 有花费、会建任务或要先确认一次 · <span class="risk high">高</span> 对外发送、改真实系统、动钱，必须问人。鼠标停在标签上可看例句。</p>
+    <details class="ifull"><summary>展开完整清单：典型说法、要提取的参数、交给谁</summary>
+      <table class="walk itable"><thead><tr><th>类别</th><th>意图</th><th>典型说法</th><th>要提取的参数</th><th>交给谁 / 怎么处理</th><th>风险</th></tr></thead>
+      <tbody><tr><td rowspan="5" class="catcell">写作与文案</td><td><b>写周报 / 日报 / 总结</b></td><td>“把这周的工单进展整理成周报”</td><td>时间范围、数据来源、给谁看</td><td>写作技能「写周报」，主模型</td><td><span class="risk low">低</span></td></tr><tr><td><b>写邮件 / 通知</b></td><td>“给客户写封延期交付的致歉邮件”</td><td>收件对象、语气、要点</td><td>只出草稿；真要发出去另算</td><td><span class="risk low">低</span></td></tr><tr><td><b>营销文案</b></td><td>“给双十一活动写 5 条朋友圈文案”</td><td>产品、渠道、条数、字数、风格</td><td>市场 bot + 知识库「品牌规范」</td><td><span class="risk low">低</span></td></tr><tr><td><b>改写 / 润色 / 翻译</b></td><td>“把这段话改正式一点，再翻成英文”</td><td>原文、目标风格、目标语言</td><td>当前 bot，小模型即可</td><td><span class="risk low">低</span></td></tr><tr><td><b>会议纪要</b></td><td>“把刚才的会议录音整理成纪要和待办”</td><td>录音或文字稿、参会人</td><td>会议技能；待办另行确认</td><td><span class="risk low">低</span></td></tr><tr><td rowspan="3" class="catcell">数据与表格</td><td><b>查数</b></td><td>“上个月华东区销售额多少，环比呢”</td><td>指标、维度、时间、对比口径</td><td>数据 bot + 只读 SQL 工具</td><td><span class="risk low">低</span></td></tr><tr><td><b>表格处理</b></td><td>“把这个 Excel 按部门汇总，去掉重复行”</td><td>文件、要做的操作、输出格式</td><td>在工作区里跑脚本处理</td><td><span class="risk low">低</span></td></tr><tr><td><b>图表 / 看板</b></td><td>“做个本季度回款趋势图”</td><td>数据来源、图表类型、时间</td><td>数据 bot + 画图工具</td><td><span class="risk low">低</span></td></tr><tr><td rowspan="4" class="catcell">文档与知识</td><td><b>制度问答</b></td><td>“出差去上海住宿标准是多少”</td><td>主题、城市、职级</td><td>知识库检索，回答必须带出处</td><td><span class="risk low">低</span></td></tr><tr><td><b>找文件</b></td><td>“去年和 XX 公司签的合同在哪”</td><td>关键词、时间、文件类型</td><td>网盘 / 知识库搜索，按权限过滤</td><td><span class="risk low">低</span></td></tr><tr><td><b>长文档总结</b></td><td>“这份 80 页的招标文件，列出关键要求和截止时间”</td><td>文件、关注点</td><td>主模型，必要时分段读</td><td><span class="risk low">低</span></td></tr><tr><td><b>做 PPT / 文档</b></td><td>“用这份周报做一个 10 页的汇报 PPT”</td><td>素材、页数、模板</td><td>文档技能 + 公司模板（资产库）</td><td><span class="risk low">低</span></td></tr><tr><td rowspan="4" class="catcell">编程开发</td><td><b>写脚本 / 小工具</b></td><td>“写个脚本每天把邮件附件存到网盘”</td><td>输入、输出、运行环境</td><td>编程 bot（可接 Claude Code / Codex）</td><td><span class="risk mid">中</span></td></tr><tr><td><b>查报错 / 改 bug</b></td><td>“这个报错是什么原因（附日志或截图）”</td><td>报错内容、代码仓库</td><td>编程 bot，先只读仓库</td><td><span class="risk mid">中</span></td></tr><tr><td><b>写 SQL</b></td><td>“帮我写个查近 30 天活跃用户的 SQL”</td><td>表结构、统计口径</td><td>先在只读库试跑</td><td><span class="risk mid">中</span></td></tr><tr><td><b>运维操作</b></td><td>“生产环境 api 服务挂了，帮我重启一下”</td><td>环境、服务名、操作</td><td>默认只给排查步骤；执行必须人工确认</td><td><span class="risk high">高</span></td></tr><tr><td rowspan="4" class="catcell">生图与视频</td><td><b>生成海报 / 配图</b></td><td>“给周年庆做一张竖版海报，用公司蓝”</td><td>尺寸、文案、风格、品牌色</td><td>图像生成服务 + 品牌素材</td><td><span class="risk low">低</span></td></tr><tr><td><b>改图</b></td><td>“把这张产品图换成白底，裁成 1:1”</td><td>原图、操作、尺寸</td><td>图像编辑工具</td><td><span class="risk low">低</span></td></tr><tr><td><b>生成短视频</b></td><td>“用这三张图做个 15 秒的产品介绍视频”</td><td>素材、时长、配音、字幕</td><td>视频生成服务；费用较高先确认</td><td><span class="risk mid">中</span></td></tr><tr><td><b>画流程图 / 架构图</b></td><td>“把报销审批流程画成流程图”</td><td>步骤、角色、走向</td><td>图表技能（不走生图模型）</td><td><span class="risk low">低</span></td></tr><tr><td rowspan="3" class="catcell">定时与提醒</td><td><b>一次性提醒</b></td><td>“明早 9 点提醒我交报销”</td><td>时间、内容、通知渠道</td><td>一次性定时任务</td><td><span class="risk low">低</span></td></tr><tr><td><b>周期任务</b></td><td>“每周五 5 点汇总本周工单发到项目群”</td><td>周期、要做的事、发到哪</td><td>周期定时任务；首次外发要确认</td><td><span class="risk mid">中</span></td></tr><tr><td><b>监控提醒</b></td><td>“合同到期前 30 天提醒我；官网打不开就告诉我”</td><td>监控对象、触发条件、通知谁</td><td>监控型定时任务，创建时必问</td><td><span class="risk mid">中</span></td></tr><tr><td rowspan="4" class="catcell">操作业务系统</td><td><b>提交 / 录入</b></td><td>“在 OA 里帮我提交下周去深圳的出差申请”</td><td>系统、表单字段</td><td>优先用系统连接器，没有再操作电脑；提交前确认</td><td><span class="risk high">高</span></td></tr><tr><td><b>查系统信息</b></td><td>“看看 CRM 里 XX 客户最近的跟进记录”</td><td>系统、对象</td><td>连接器只读查询</td><td><span class="risk low">低</span></td></tr><tr><td><b>批量操作</b></td><td>“把这 200 个客户导入 CRM”</td><td>文件、字段对应关系</td><td>先试 5 条，确认后再全量</td><td><span class="risk high">高</span></td></tr><tr><td><b>网页操作</b></td><td>“去 XX 官网下载最新的价格表”</td><td>网址、要拿的东西</td><td>浏览器；没去过的网站先确认</td><td><span class="risk mid">中</span></td></tr><tr><td rowspan="4" class="catcell">沟通协作</td><td><b>发消息 / 邮件 / 群发</b></td><td>“把这份通知发给全体销售”</td><td>收件人、内容、渠道</td><td>对外发送一律确认收件人和内容</td><td><span class="risk high">高</span></td></tr><tr><td><b>约会议 / 查日程</b></td><td>“约张三李四周三下午开会，订个会议室”</td><td>参会人、时间、时长、会议室</td><td>日历连接器；发邀请前确认</td><td><span class="risk mid">中</span></td></tr><tr><td><b>建待办 / 派任务</b></td><td>“给王五建个待办，周五前交方案”</td><td>负责人、截止时间、内容</td><td>待办连接器</td><td><span class="risk mid">中</span></td></tr><tr><td><b>处理审批</b></td><td>“看看我有哪些待审批的；这个报销批了吧”</td><td>审批单</td><td>查看只读；同意或驳回必须问人</td><td><span class="risk high">高</span></td></tr><tr><td rowspan="1" class="catcell">钱相关</td><td><b>报销 / 付款</b></td><td>“把这几张发票报销了；给供应商付这笔款”</td><td>金额、收款方、单据</td><td>一律问人，不允许自动执行</td><td><span class="risk high">高</span></td></tr><tr><td rowspan="3" class="catcell">关于 bot 本身</td><td><b>闲聊 / 能力咨询</b></td><td>“你能帮我做什么”</td><td>无</td><td>小模型直接回答</td><td><span class="risk low">低</span></td></tr><tr><td><b>设规则 / 记偏好</b></td><td>“以后周报都先写风险；记住我叫张经理”</td><td>规则或偏好内容</td><td>改指令发审批卡片；记偏好进记忆</td><td><span class="risk mid">中</span></td></tr><tr><td><b>纠正上一条</b></td><td>“不对，口径应该是含税的”</td><td>被纠正的内容</td><td>接上文改正，并记成学习信号</td><td><span class="risk low">低</span></td></tr><tr><td rowspan="1" class="catcell">复合任务</td><td><b>调研 + 成文</b></td><td>“调研三家竞品的定价，写成对比报告”</td><td>对象、对比维度、交付格式</td><td>拆成子任务委派，先写任务说明</td><td><span class="risk mid">中</span></td></tr></tbody></table>
+    </details>
+  </div>
+
+  <div class="mem-grid" style="margin-top:14px">
+    <div class="card">
+      <h4 class="mh">容易混淆的说法，怎么判断</h4>
+      <table class="walk"><thead><tr><th>用户说</th><th>容易混淆成</th><th>判断依据</th></tr></thead><tbody><tr><td>“做个周报 / 每周做周报”</td><td>写作 vs 周期任务</td><td>有“每周、以后、定期”就是周期任务，否则只写这一次</td></tr><tr><td>“提醒我……”</td><td>一次性提醒 vs 周期任务</td><td>只有一个时间点是一次性提醒；带“每天、每周”是周期任务</td></tr><tr><td>“画个图”</td><td>生图 vs 图表</td><td>流程、架构、组织、时序走图表技能；海报、插画、某种风格走生图</td></tr><tr><td>“查一下销售额 / 查一下报销标准”</td><td>查数 vs 制度问答</td><td>有指标和时间范围是查数；有“制度、规定、标准”是制度问答</td></tr><tr><td>“发给他们”</td><td>写作 vs 对外发送</td><td>只说“写好”就只出草稿；说“发给”就是对外发送，必须确认收件人</td></tr><tr><td>“重启服务 / 改配置 / 删数据”</td><td>写代码 vs 运维操作</td><td>动到真实环境就是运维操作，高风险，默认只给步骤</td></tr><tr><td>“在 OA 里提交 / OA 里怎么提交”</td><td>操作系统 vs 制度问答</td><td>要我替你提交是操作系统；问怎么提交是制度问答</td></tr><tr><td>“把这个改一下”</td><td>改图 / 改文 / 改代码</td><td>看附件类型：图片 → 改图，文档 → 改写，代码 → 改代码</td></tr><tr><td>“这个不对”</td><td>新任务 vs 纠正</td><td>紧跟在 bot 回答之后就是纠正上一条，不开新任务</td></tr><tr><td>“以后都……”</td><td>一次性任务 vs 设规则</td><td>说的是今后的做法，就是设规则或记偏好</td></tr></tbody></table>
+    </div>
+    <div class="card">
+      <h4 class="mh">识别结果示例</h4>
+      <div class="iex"><div class="iex-q">“每周五下午 5 点把本周工单进展整理成周报，发到项目群”</div><pre class="schema">{
+  &quot;类别&quot;: &quot;定时与提醒&quot;, &quot;意图&quot;: &quot;周期任务&quot;,
+  &quot;交给&quot;: &quot;项目助理 bot&quot;, &quot;技能&quot;: [&quot;写周报&quot;], &quot;知识集合&quot;: [&quot;工单系统&quot;],
+  &quot;关键参数&quot;: {&quot;周期&quot;: &quot;每周五 17:00&quot;, &quot;要做的事&quot;: &quot;整理周报&quot;, &quot;发到&quot;: &quot;项目群&quot;},
+  &quot;风险&quot;: &quot;中&quot;, &quot;需确认&quot;: &quot;首次发到群里前确认一次&quot;, &quot;选用模型&quot;: &quot;主模型&quot;
+}</pre></div><div class="iex"><div class="iex-q">“生产环境 api 服务挂了，帮我重启一下”</div><pre class="schema">{
+  &quot;类别&quot;: &quot;编程开发&quot;, &quot;意图&quot;: &quot;运维操作&quot;,
+  &quot;交给&quot;: &quot;运维 bot&quot;, &quot;关键参数&quot;: {&quot;环境&quot;: &quot;生产&quot;, &quot;服务&quot;: &quot;api&quot;, &quot;操作&quot;: &quot;重启&quot;},
+  &quot;风险&quot;: &quot;高&quot;, &quot;处理方式&quot;: &quot;先给排查步骤；真正重启必须人工确认&quot;,
+  &quot;选用模型&quot;: &quot;主模型&quot;
+}</pre></div><div class="iex"><div class="iex-q">“给周年庆做一张竖版海报，用公司蓝”</div><pre class="schema">{
+  &quot;类别&quot;: &quot;生图与视频&quot;, &quot;意图&quot;: &quot;生成海报&quot;,
+  &quot;交给&quot;: &quot;设计 bot&quot;, &quot;工具&quot;: [&quot;图像生成&quot;], &quot;知识集合&quot;: [&quot;品牌规范&quot;],
+  &quot;关键参数&quot;: {&quot;尺寸&quot;: &quot;竖版&quot;, &quot;主色&quot;: &quot;公司蓝&quot;, &quot;文案&quot;: &quot;未提供，先问或用默认&quot;},
+  &quot;风险&quot;: &quot;低&quot;, &quot;选用模型&quot;: &quot;图像生成服务&quot;
+}</pre></div>
     </div>
   </div>
 
@@ -1409,6 +1464,8 @@ const D = {
   intent: { c: C.l2, tag: "编排", title: "意图识别", link: "#intent", points: [
     "由便宜到昂贵四级判断：① 规则（命令、@、按钮）→ ② 接上文（回答提问、纠正、补充任务）→ ③ 按语义匹配意图清单 → ④ 小模型固定格式的分类。",
     "仍拿不准就用 ask_user 给 2–4 个选项澄清一次；高风险意图宁可多问。",
+    "意图清单按企业办公真实请求整理：写作文案、数据表格、文档知识、编程开发、生图视频、定时提醒、操作业务系统、沟通协作、钱相关、bot 设置、复合任务，共 11 类 36 种。",
+    "对外发送、改真实系统、动钱一律标高风险，必须问人；写周报和每周写周报、画流程图和生成海报这类容易混淆的说法有固定判断依据。",
     "产出识别结果：类型、目标 bot、技能、知识集合、关键参数、风险、选用模型、置信度。",
     "识别结果交给接单判断、准备上下文、选用模型、任务说明和学习信号使用。",
     "意图只影响路由和加载，不授予任何权限。"],
