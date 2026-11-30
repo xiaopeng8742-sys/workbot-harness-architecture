@@ -243,6 +243,10 @@
   table.itable td.catcell { background: color-mix(in srgb, var(--ink) 3%, var(--card)); vertical-align: top; border-right: 1px solid var(--line); }
   table.itable td:nth-child(n+2) { white-space: normal; font-weight: 400; }
   table.itable tr td:first-child:not(.catcell) { white-space: nowrap; }
+  table.iconf td:first-child { white-space: normal; width: 34%; }
+  table.iconf td:nth-child(2) { width: 26%; }
+  .mem-grid > * { min-width: 0; }
+  .iex pre.schema { white-space: pre-wrap; word-break: break-word; }
   .iex { margin-bottom: 12px; }
   .iex:last-child { margin-bottom: 0; }
   .iex-q { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
@@ -610,7 +614,7 @@
   <div class="mem-grid" style="margin-top:14px">
     <div class="card">
       <h4 class="mh">容易混淆的说法，怎么判断</h4>
-      <table class="walk"><thead><tr><th>用户说</th><th>容易混淆成</th><th>判断依据</th></tr></thead><tbody><tr><td>“做个周报 / 每周做周报”</td><td>写作 vs 周期任务</td><td>有“每周、以后、定期”就是周期任务，否则只写这一次</td></tr><tr><td>“提醒我……”</td><td>一次性提醒 vs 周期任务</td><td>只有一个时间点是一次性提醒；带“每天、每周”是周期任务</td></tr><tr><td>“画个图”</td><td>生图 vs 图表</td><td>流程、架构、组织、时序走图表技能；海报、插画、某种风格走生图</td></tr><tr><td>“查一下销售额 / 查一下报销标准”</td><td>查数 vs 制度问答</td><td>有指标和时间范围是查数；有“制度、规定、标准”是制度问答</td></tr><tr><td>“发给他们”</td><td>写作 vs 对外发送</td><td>只说“写好”就只出草稿；说“发给”就是对外发送，必须确认收件人</td></tr><tr><td>“重启服务 / 改配置 / 删数据”</td><td>写代码 vs 运维操作</td><td>动到真实环境就是运维操作，高风险，默认只给步骤</td></tr><tr><td>“在 OA 里提交 / OA 里怎么提交”</td><td>操作系统 vs 制度问答</td><td>要我替你提交是操作系统；问怎么提交是制度问答</td></tr><tr><td>“把这个改一下”</td><td>改图 / 改文 / 改代码</td><td>看附件类型：图片 → 改图，文档 → 改写，代码 → 改代码</td></tr><tr><td>“这个不对”</td><td>新任务 vs 纠正</td><td>紧跟在 bot 回答之后就是纠正上一条，不开新任务</td></tr><tr><td>“以后都……”</td><td>一次性任务 vs 设规则</td><td>说的是今后的做法，就是设规则或记偏好</td></tr></tbody></table>
+      <table class="walk iconf"><thead><tr><th>用户说</th><th>容易混淆成</th><th>判断依据</th></tr></thead><tbody><tr><td>“做个周报 / 每周做周报”</td><td>写作 vs 周期任务</td><td>有“每周、以后、定期”就是周期任务，否则只写这一次</td></tr><tr><td>“提醒我……”</td><td>一次性提醒 vs 周期任务</td><td>只有一个时间点是一次性提醒；带“每天、每周”是周期任务</td></tr><tr><td>“画个图”</td><td>生图 vs 图表</td><td>流程、架构、组织、时序走图表技能；海报、插画、某种风格走生图</td></tr><tr><td>“查一下销售额 / 查一下报销标准”</td><td>查数 vs 制度问答</td><td>有指标和时间范围是查数；有“制度、规定、标准”是制度问答</td></tr><tr><td>“发给他们”</td><td>写作 vs 对外发送</td><td>只说“写好”就只出草稿；说“发给”就是对外发送，必须确认收件人</td></tr><tr><td>“重启服务 / 改配置 / 删数据”</td><td>写代码 vs 运维操作</td><td>动到真实环境就是运维操作，高风险，默认只给步骤</td></tr><tr><td>“在 OA 里提交 / OA 里怎么提交”</td><td>操作系统 vs 制度问答</td><td>要我替你提交是操作系统；问怎么提交是制度问答</td></tr><tr><td>“把这个改一下”</td><td>改图 / 改文 / 改代码</td><td>看附件类型：图片 → 改图，文档 → 改写，代码 → 改代码</td></tr><tr><td>“这个不对”</td><td>新任务 vs 纠正</td><td>紧跟在 bot 回答之后就是纠正上一条，不开新任务</td></tr><tr><td>“以后都……”</td><td>一次性任务 vs 设规则</td><td>说的是今后的做法，就是设规则或记偏好</td></tr></tbody></table>
     </div>
     <div class="card">
       <h4 class="mh">识别结果示例</h4>
